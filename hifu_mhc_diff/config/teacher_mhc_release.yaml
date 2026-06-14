@@ -1,0 +1,51 @@
+project: "HIFU-mHC-Diff"
+run_name: "teacher_mhc"
+
+load_pretrained: false
+pretrained_path: ""
+
+img_size: 256
+batch_size: 10
+epochs: 200
+num_workers: 8
+lr: 0.00005
+weight_decay: 0.0001
+sigma_data: 0.5
+use_lpips: true
+amp: true
+out_dir: "outputs/teacher_mhc"
+
+sigma_min: 0.002
+sigma_max: 80
+mixture_sigma: false
+
+datasets:
+  exp: "/path/to/DATA_ROOT"
+  clinical: "/path/to/CLINICAL_DATA_ROOT"
+  mix_train: false
+  exp_sample_ratio: 0.7
+  augment: true
+  crop: true
+
+encoder:
+  in_chans: 1
+  base_channels: 64
+  out_channels: 64
+  num_blocks: 5
+
+teacher:
+  img_resolution: 128
+  img_channels: 65
+  out_channels: 1
+  label_dim: 3
+  resample_filter: [1, 1]
+  embedding_type: "positional"
+  augment_dim: 9
+  dropout: 0.13
+  model_type: "HIFU_mHCDiff_UNet"
+  encoder_type: "standard"
+  n_stream: 4
+  cond_fusion: "cross_attn"
+  channel_mult_noise: 1
+  model_channels: 128
+  channel_mult: [2, 2, 2]
