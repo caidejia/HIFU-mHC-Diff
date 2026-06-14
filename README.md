@@ -126,4 +126,4 @@ torchrun --nproc_per_node=4 -m hifu_mhc_diff.04_train_onestep_mhc_ddp \
 
 ## License
 
-The code is released under the MIT License. See [LICENSE](LICENSE). The bundled sample data are provided only for format demonstration and quick testing with this repository.
+The code is released for non-commercial use only under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use is not permitted without prior written permission. The bundled sample data are provided only for format demonstration and quick testing with this repository.
